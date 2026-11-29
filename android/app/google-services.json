@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "252263331299",
+    "project_id": "studyspot-c4c6b",
+    "storage_bucket": "studyspot-c4c6b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:252263331299:android:2446df6174308662685cd6",
+        "android_client_info": {
+          "package_name": "com.studyspot.studyspot"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "252263331299-8fklbu2ipmp1cg9s9v7seim5k7ao3cor.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.studyspot.studyspot",
+            "certificate_hash": "1a4cf84b4bddcf559339d220b2bdddc9a963df3d"
+          }
+        },
+        {
+          "client_id": "252263331299-if9hba51l4tet3nf25bdmmeiu1rc8mgb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCua1QNBl0Z_9a_BeD3CHLFgVkfCQlRMS8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "252263331299-if9hba51l4tet3nf25bdmmeiu1rc8mgb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "252263331299-9igr8if7hs19spgfbv7mq7ch4ghiohkr.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.studyspot.studyspot"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

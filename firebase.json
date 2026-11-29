@@ -1,0 +1,37 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "studyspot-c4c6b",
+          "appId": "1:252263331299:android:2446df6174308662685cd6",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "studyspot-c4c6b",
+          "configurations": {
+            "android": "1:252263331299:android:2446df6174308662685cd6",
+            "ios": "1:252263331299:ios:58b664276a453cad685cd6",
+            "web": "1:252263331299:web:46ee6e68c6280b15685cd6"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

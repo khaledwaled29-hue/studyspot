@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helpers
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMe(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // ---------------- PART 1: users ----------------
+    // A student can only read and write their OWN profile (NFR 5, TC-05).
+    // Other students never read this document (it has the email).
+    // "Students Here" reads the checkIns collection instead.
+    match /users/{userId} {
+      allow read, write: if isMe(userId);
+    }
+
+    // ---------------- PART 2: places ----------------
+    // Any signed-in student can see places.
+    // Part 2 creates places; Part 3 updates activeCheckInCount.
+    // Nobody can delete a place from the app.
+    match /places/{placeId} {
+      allow read: if signedIn();
+      allow create, update: if signedIn();
+      allow delete: if false;
+    }
+
+    // ---------------- PART 3: checkIns ----------------
+    // Any signed-in student can see check-ins (for "Students Here").
+    // Save only firstName + subject here, never the email (FR 10).
+    // A student can only create, change or delete THEIR OWN check-in.
+    match /checkIns/{checkInId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // ---------------- PART 4: chats ----------------
+    // Each chat has a field "participants": [userId1, userId2].
+    // Only the two students in the chat can see it or write in it.
+    match /chats/{chatId} {
+      allow read, update: if signedIn() && request.auth.uid in resource.data.participants;
+      allow create: if signedIn() && request.auth.uid in request.resource.data.participants;
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        function inThisChat() {
+          return signedIn() &&
+            request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        }
+        allow read: if inThisChat();
+        // You can only send messages as yourself.
+        allow create: if inThisChat() && request.resource.data.senderId == request.auth.uid;
+        // Update is for "read" ticks.
+        allow update: if inThisChat();
+        allow delete: if false;
+      }
+    }
+
+    // ---------------- PART 4: chatbot ----------------
+    // Each student's conversation with the bot is private to them.
+    match /botChats/{userId}/messages/{messageId} {
+      allow read, write: if isMe(userId);
+    }
+  }
+}

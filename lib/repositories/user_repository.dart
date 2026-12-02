@@ -25,4 +25,18 @@ class UserRepository {
       'settings': {name: value},
     }, SetOptions(merge: true));
   }
+
+  // Save the default search distance (in km) for the map.
+  Future<void> saveRadius(int km) async {
+    await myDocument().set({
+      'settings': {'radiusKm': km},
+    }, SetOptions(merge: true));
+  }
+
+  // Read the default search distance once (the map uses it when it opens).
+  Future<int> loadRadius() async {
+    final snapshot = await myDocument().get();
+    final settings = snapshot.data()?['settings'] ?? {};
+    return settings['radiusKm'] ?? 2;
+  }
 }

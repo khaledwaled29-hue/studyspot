@@ -16,7 +16,8 @@ class ProfileScreen extends StatelessWidget {
       builder: (context) {
         return AlertDialog(
           title: const Text('Sign out?'),
-          content: const Text('You will be signed out of your account. Your study history will be saved.'),
+          content: const Text(
+              'You will be signed out of your account. Your study history will be saved.'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
@@ -24,7 +25,8 @@ class ProfileScreen extends StatelessWidget {
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Sign out', style: TextStyle(color: Colors.red)),
+              child:
+                  const Text('Sign out', style: TextStyle(color: Colors.red)),
             ),
           ],
         );
@@ -56,17 +58,26 @@ class ProfileScreen extends StatelessWidget {
             children: [
               // First letter of the name, name and email
               ListTile(
-                leading: CircleAvatar(child: Text(user.firstName.isEmpty ? '?' : user.firstName[0])),
-                title: Text(user.firstName, style: const TextStyle(fontSize: 20)),
+                leading: CircleAvatar(
+                    child:
+                        Text(user.firstName.isEmpty ? '?' : user.firstName[0])),
+                title:
+                    Text(user.firstName, style: const TextStyle(fontSize: 20)),
                 subtitle: Text(user.email),
               ),
               const SizedBox(height: 16),
 
-              // Numbers (they stay 0 until check-ins are built)
+              // Numbers (check-ins and total study time)
               Row(
                 children: [
-                  Expanded(child: numberCard('${user.checkInCount}', 'Check-ins')),
-                  Expanded(child: numberCard('${user.studyHours}h', 'Study time')),
+                  Expanded(
+                      child: numberCard('${user.checkInCount}', 'Check-ins')),
+                  Expanded(
+                    child: numberCard(
+                      '${user.studyHours.toStringAsFixed(1)}h',
+                      'Study time',
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -79,13 +90,15 @@ class ProfileScreen extends StatelessWidget {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const SettingsScreen()),
+                    MaterialPageRoute(
+                        builder: (context) => const SettingsScreen()),
                   );
                 },
               ),
               ListTile(
                 leading: const Icon(Icons.logout, color: Colors.red),
-                title: const Text('Sign out', style: TextStyle(color: Colors.red)),
+                title:
+                    const Text('Sign out', style: TextStyle(color: Colors.red)),
                 onTap: () => askToSignOut(context),
               ),
             ],
@@ -102,7 +115,9 @@ class ProfileScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text(number, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+            Text(number,
+                style:
+                    const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
             Text(label),
           ],
         ),

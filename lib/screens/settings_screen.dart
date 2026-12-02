@@ -6,9 +6,9 @@ import '../repositories/user_repository.dart';
 // Settings screen (Figure 5.11)
 //
 // Saved in Firestore: Chat messages, Study reminders,
-//                     Share check-in status, Show study subject.
-// For looks only (not saved yet, they come with the map in Part 2):
-//                     Crowding alerts, Default radius.
+//                     Share check-in status, Show study subject, Default radius.
+// For looks only (not saved yet, it comes with crowding in Part 2):
+//                     Crowding alerts.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
 
@@ -20,9 +20,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final repository = UserRepository();
   late final profile = repository.watchMyProfile();
 
-  // Look-only settings
+  // Look-only setting
   bool crowdingAlerts = false;
-  double radiusKm = 2;
+
+  // While the student drags the radius slider, we show this number.
+  // When they let go, we save it in Firestore.
+  int? draggingRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -71,14 +74,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
               sectionTitle('Discovery'),
               ListTile(
                 title: const Text('Default radius'),
-                trailing: Text('${radiusKm.round()} km'),
+                subtitle: const Text('How far the map looks for study places'),
+                trailing: Text('${draggingRadius ?? user.radiusKm} km'),
               ),
               Slider(
-                value: radiusKm,
+                value: (draggingRadius ?? user.radiusKm).toDouble(),
                 min: 1,
                 max: 10,
                 divisions: 9,
-                onChanged: (value) => setState(() => radiusKm = value), // looks only
+                onChanged: (value) => setState(() => draggingRadius = value.round()),
+                onChangeEnd: (value) async {
+                  await repository.saveRadius(value.round());
+                  if (mounted) setState(() => draggingRadius = null);
+                },
               ),
 
               sectionTitle('About'),

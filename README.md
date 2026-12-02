@@ -23,6 +23,7 @@ lib/
   models/                         the data
     app_user.dart                 Part 1   the student
     place.dart                    Part 2   a study place
+    crowding.dart                 Part 2   crowding level: Low / Medium / High
     check_in.dart                 Part 3
     chat.dart                     Part 4
     message.dart                  Part 4
@@ -68,8 +69,14 @@ users/{userId}                    Part 1 creates it at first sign-in
     studyReminders: true          Part 3: reminder before check-in expires
 
 places/{placeId}                  Part 2 creates
-  name, address, lat, lng
-  activeCheckInCount: 0           Part 3: +1 check-in, -1 check-out/expiry
+  name, type, address, lat, lng
+  activeCheckInCount: 0           Part 3: +1 check-in, -1 check-out/expiry (used for crowding)
+  lastReport: 1|2|3               Part 2: last "how busy" report (1 quiet, 2 some, 3 busy)
+  lastReportAt: time              Part 2: when it was reported (counts for 1 hour)
+  bestTimeTried / bestTimeFound   Part 2: BestTime forecast asked once per place
+  bestTimeWeek                    Part 2: the weekly forecast (day 0-6 -> 24 hours)
+
+placeSearches/{name}              Part 2 (cache of place searches, 24 hours)
 
 checkIns/{checkInId}              Part 3
 chats/{chatId}/messages/{id}      Part 4
@@ -84,6 +91,15 @@ If a field doesn't exist yet, treat it as empty or 0, so nobody gets blocked.
 2. Work on **your own files**.
 3. **Shared files** (`home_screen.dart`, `place_details_screen.dart`, `main.dart`): tell the other person before changing them.
 4. **When you finish something:** Commit with a short message, then **Sync** (push).
+
+## Private keys (not on GitHub)
+
+`lib/secrets.dart` holds the BestTime key and is in `.gitignore`.
+After cloning, copy `lib/secrets_example.dart` to `lib/secrets.dart`.
+With an empty key the app still works (crowding uses the estimate).
+
+Crowding counts **running check-ins** from `checkIns` (expiresAt in the future),
+so a check-in that expired while its student was away is not counted.
 
 ## Run it
 

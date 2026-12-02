@@ -29,6 +29,11 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // PART 2: search cache (FR 14). Saved place lists, shared by all students.
+    match /placeSearches/{searchId} {
+      allow read, write: if signedIn();
+    }
+
     // ---------------- PART 3: checkIns ----------------
     // Any signed-in student can see check-ins (for "Students Here").
     // Save only firstName + subject here, never the email (FR 10).
